@@ -1,0 +1,49 @@
+include:
+  - project: pipelines/pipelines
+    ref: master
+    file:
+      - "/jobs/build.yaml"
+      - "/jobs/docker.yaml"
+      - "/jobs/rules.yaml"
+
+.rules-merge-or-master-unless-no-ci:
+  rules:
+    - if: '$CI_COMMIT_MESSAGE =~ /\[(no-ci)\]/i'
+      when: never
+    - if: '$CI_COMMIT_REF_NAME == $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME'
+    - if: '$CI_COMMIT_REF_NAME == "master"'
+
+stages:
+  - test
+  - build
+  - retrain
+
+test:
+  stage: test
+  image: ghcr.io/astral-sh/uv:python3.13-bookworm-slim
+  script:
+    - uv sync --frozen
+    - uv run pytest
+  extends:
+    - .rules-merge-or-master-unless-no-ci
+
+build:
+  stage: build
+  variables:
+    IMAGE_TAG: $CI_COMMIT_BRANCH
+  extends:
+    - .build
+    - .rules-merge-or-master-unless-no-ci
+
+retrain:
+  stage: retrain
+  script:
+    - pip install uv
+    - uv sync --frozen
+    - uv run python run_pipeline.py
+  artifacts:
+    paths:
+      - artifacts/
+  rules:
+    - when: manual
+      allow_failure: true

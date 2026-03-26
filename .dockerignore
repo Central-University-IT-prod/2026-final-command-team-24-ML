@@ -1,0 +1,10 @@
+.git
+.venv
+.idea
+__pycache__
+.DS_Store
+casedata/*.csv
+casedata/views_*.parquet
+.env*
+evaluate_model.py
+run_pipeline.py

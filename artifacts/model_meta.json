@@ -1,0 +1,33 @@
+{
+  "test_auc": 0.7723,
+  "best_iteration": 420,
+  "train_size": 204136,
+  "test_size": 51035,
+  "features": [
+    "ticker_flg",
+    "hashtag_flg",
+    "strategy_flg",
+    "image_flg",
+    "author_type",
+    "post_tag",
+    "author_is_valuable",
+    "post_likes_count",
+    "post_views_count",
+    "text_len",
+    "n_tickers",
+    "author_is_subscribed",
+    "liked_author",
+    "tag_overlap",
+    "ticker_overlap"
+  ],
+  "config": {
+    "iterations": 1000,
+    "learning_rate": 0.05,
+    "depth": 6,
+    "eval_metric": "AUC",
+    "random_seed": 42,
+    "auto_class_weights": "Balanced"
+  },
+  "data_hash": "5098e5d46f8a",
+  "trained_at": "2026-03-16T18:50:13.264596+00:00"
+}

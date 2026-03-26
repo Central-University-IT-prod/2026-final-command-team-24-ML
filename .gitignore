@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[oc]
+*.egg-info
+build/
+dist/
+
+# Venv
+.venv/
+
+# CatBoost
+catboost_info/
+
+# IDE
+.idea/
+
+casedata/*.csv
+casedata/views_*.parquet
+
+# OS
+.DS_Store
+
+/docs
